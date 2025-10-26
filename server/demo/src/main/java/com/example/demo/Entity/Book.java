@@ -1,31 +1,31 @@
 package com.example.demo.Entity;
 
 import jakarta.persistence.*;
-import org.hibernate.Length;
-
 import java.time.LocalDate;
 import java.util.List;
 
 @Entity
-@Table
+@Table(name = "book")
 public class Book {
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+
     @Id
-    int bookId;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int bookId;
 
-    @Column(length =9)
-    String author;
+    @Column(length = 9)
+    private String author;
 
-    String bookName;
+    private String bookName;
 
-    LocalDate releaseDate;
-
-    public void setBookName(String bookName) {
-        this.bookName = bookName;
-    }
+    private LocalDate releaseDate;
 
     @OneToMany(mappedBy = "book")
-    List<Lending> lendings;
+    private List<Lending> lendings;
+
+    // ===== קונסטרקטור ריק ל-JPA =====
+    public Book() {}
+
+    // ===== קונסטרקטור מלא =====
     public Book(String author, String bookName, LocalDate releaseDate, List<Lending> lendings) {
         this.author = author;
         this.bookName = bookName;
@@ -33,9 +33,7 @@ public class Book {
         this.lendings = lendings;
     }
 
-    public Book() {
-    }
-
+    // ===== Getters =====
     public int getBookId() {
         return bookId;
     }
@@ -48,15 +46,32 @@ public class Book {
         return bookName;
     }
 
-    public List<Lending> getLendings() {
-        return lendings;
-    }
-
     public LocalDate getReleaseDate() {
         return releaseDate;
     }
 
+    public List<Lending> getLendings() {
+        return lendings;
+    }
+
+    // ===== Setters =====
     public void setBookId(int bookId) {
         this.bookId = bookId;
+    }
+
+    public void setAuthor(String author) {
+        this.author = author;
+    }
+
+    public void setBookName(String bookName) {
+        this.bookName = bookName;
+    }
+
+    public void setReleaseDate(LocalDate releaseDate) {
+        this.releaseDate = releaseDate;
+    }
+
+    public void setLendings(List<Lending> lendings) {
+        this.lendings = lendings;
     }
 }

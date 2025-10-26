@@ -2,8 +2,7 @@ package com.example.demo.Dto;
 
 import java.time.LocalDate;
 
-public class BookDto
-{
+public class BookDto {
     int bookId;
     String author;
     String bookName;
@@ -14,10 +13,6 @@ public class BookDto
         this.author = author;
         this.bookName = bookName;
         this.releaseDate = releaseDate;
-    }
-
-    public void setBookName(String bookName) {
-        this.bookName = bookName;
     }
 
     public int getBookId() {
@@ -36,7 +31,20 @@ public class BookDto
         return releaseDate;
     }
 
+    // 👇 הוספתי setters לכל השדות
+    public void setBookId(int bookId) {
+        this.bookId = bookId;
+    }
 
+    public void setAuthor(String author) {
+        this.author = author;
+    }
 
+    public void setBookName(String bookName) {
+        this.bookName = bookName;
+    }
+
+    public void setReleaseDate(LocalDate releaseDate) {
+        this.releaseDate = releaseDate;
+    }
 }
-

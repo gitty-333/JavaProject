@@ -7,7 +7,7 @@ export const getAllBooks = async () => {
 };
 
 export const getBookById = async (id) => {
-  const res = await fetch(`${API_URL}/getByIb/${id}`);
+  const res = await fetch(`${API_URL}/getById/${id}`);
   return res.json();
 };
 

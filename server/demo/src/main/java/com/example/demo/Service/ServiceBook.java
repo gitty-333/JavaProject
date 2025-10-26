@@ -6,10 +6,8 @@ import com.example.demo.Repository.RepositoryBooks;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 public class ServiceBook implements Ibook {
@@ -19,62 +17,63 @@ public class ServiceBook implements Ibook {
     public ServiceBook(RepositoryBooks rp) {
         Rep = rp;
     }
-    public BookDto mapper(Book book)
-    {
+
+    public BookDto mapper(Book book) {
         return new BookDto(book.getBookId(), book.getAuthor(), book.getBookName(), book.getReleaseDate());
     }
-    public Book mapper(BookDto book)
-    {
-        return new Book(book.getAuthor(), book.getBookName(),book.getReleaseDate(),null);
+
+    public Book mapper(BookDto book) {
+        return new Book(book.getAuthor(), book.getBookName(), book.getReleaseDate(), null);
     }
 
     @Override
     public BookDto GetByCode(Integer code) {
-        Book book=Rep.findById(code).orElse(null);
-        if(book != null)
+        Book book = Rep.findById(code).orElse(null);
+        if (book != null)
             return mapper(book);
         return null;
     }
 
     @Override
-    public Boolean UpdateNameOfBook(Integer IdBook, String newName) {
-        if(!Rep.existsById(IdBook))
-            return false;
-        Book book=Rep.findById(IdBook).orElse(null);
-        assert book != null;
-        book.setBookName(newName);
+    public Boolean UpdateBook(Integer IdBook, BookDto newBook) {
+        Book book = Rep.findById(IdBook).orElse(null);
+        if (book == null) return false;
+
+        book.setBookName(newBook.getBookName());
+        book.setAuthor(newBook.getAuthor());
+        book.setReleaseDate(newBook.getReleaseDate());
+
         Rep.save(book);
         return true;
-
     }
 
     @Override
     public Boolean AddBook(BookDto book) {
-//        if(Rep.existsById(book.getIdBook()))
-//            return false;
         Rep.save(mapper(book));
         return true;
     }
 
     @Override
     public List<BookDto> GetAllBooks() {
-       List<Book> l= (List<Book>) Rep.findAll();
-       List<BookDto> list=new ArrayList<>();
-       l.forEach(x->list.add(mapper(x)));
-       return list;
+        List<Book> l = (List<Book>) Rep.findAll();
+        List<BookDto> list = new ArrayList<>();
+        l.forEach(x -> list.add(mapper(x)));
+        return list;
     }
 
     @Override
     public BookDto GetBooksByName(String name) {
-        ArrayList<Book> books =(ArrayList<Book>) Rep.findAll();
-        Book b1= books.stream().filter(b -> b.getBookName().equals(name)).findFirst().orElse(null);
-        return mapper(b1);
+        List<Book> books = (List<Book>) Rep.findAll();
+        Book b1 = books.stream().filter(b -> b.getBookName().equals(name)).findFirst().orElse(null);
+        return b1 != null ? mapper(b1) : null;
     }
 
     @Override
     public List<BookDto> GetBooksByPublicationDate(int year) {
-        List<Book> l= (List<Book>) Rep.findAll();
-        List<BookDto> list=l.stream().filter(x->x.getReleaseDate().getYear()==year).map(this::mapper).toList();
-     return list;
+        List<Book> l = (List<Book>) Rep.findAll();
+        return l.stream()
+                .filter(x -> x.getReleaseDate().getYear() == year)
+                .map(this::mapper)
+                .toList();
     }
 }
